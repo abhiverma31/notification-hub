@@ -65,7 +65,11 @@ class Server {
     });
 
     this.app.get('/health', (_req: Request, res: Response) => {
-      res.status(HttpStatusCode.OK).json({ status: 'ok', timestamp: new Date().toISOString() });
+      res.status(HttpStatusCode.OK).json({
+        status: 'ok',
+        timestamp: new Date().toISOString(),
+        uptime: Math.floor(process.uptime()),
+      });
     });
 
     this.app.get('/api-docs', async (req, res) => {
