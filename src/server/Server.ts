@@ -64,6 +64,14 @@ class Server {
       res.json({ message: 'CORS test endpoint' });
     });
 
+    this.app.get('/health', (_req: Request, res: Response) => {
+      res.status(HttpStatusCode.OK).json({
+        status: 'ok',
+        timestamp: new Date().toISOString(),
+        uptime: Math.floor(process.uptime()),
+      });
+    });
+
     this.app.get('/api-docs', async (req, res) => {
       const fileKey = 'api-docs/notification_hub_api.html';
       const fileUrl = await getFileUrl(fileKey);
